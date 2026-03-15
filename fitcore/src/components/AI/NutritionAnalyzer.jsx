@@ -4,7 +4,7 @@
 
 import { useState } from "react";
 import { useApp } from "../../context/AppContext";
-import geminiService from "../../utils/geminiService";
+import groqService from "../../utils/groqService";
 
 export default function NutritionAnalyzer() {
   const { state: { foodLog } } = useApp();
@@ -23,7 +23,7 @@ export default function NutritionAnalyzer() {
     setAnalysis("");
 
     try {
-      const result = await geminiService.analyzeNutrition(foodLog);
+      const result = await groqService.analyzeNutrition(foodLog);
       setAnalysis(result);
     } catch (err) {
       setError(err.message);
@@ -46,8 +46,8 @@ export default function NutritionAnalyzer() {
         style={{
           padding: 24,
           borderRadius: "var(--radius-lg)",
-          border: "1px solid rgba(255,255,255,0.1)",
-          background: "rgba(255,255,255,0.02)",
+          border: "1px solid var(--border-3)",
+          background: "var(--surface-2)",
         }}
       >
         <h3
@@ -79,7 +79,7 @@ export default function NutritionAnalyzer() {
                 <p style={{ fontWeight: 700, marginBottom: 4, color: "#a8ff78" }}>
                   {food.name}
                 </p>
-                <p style={{ color: "rgba(255,255,255,0.6)", margin: 0 }}>
+                <p style={{ color: "var(--text-600)", margin: 0 }}>
                   P: {food.protein}g | C: {food.carbs}g | F: {food.fat}g
                 </p>
               </div>
@@ -88,7 +88,7 @@ export default function NutritionAnalyzer() {
             <p
               style={{
                 fontSize: 12,
-                color: "rgba(255,255,255,0.4)",
+                color: "var(--text-400)",
                 fontStyle: "italic",
               }}
             >
@@ -141,8 +141,8 @@ export default function NutritionAnalyzer() {
         style={{
           padding: 24,
           borderRadius: "var(--radius-lg)",
-          border: "1px solid rgba(255,255,255,0.1)",
-          background: "rgba(255,255,255,0.02)",
+          border: "1px solid var(--border-3)",
+          background: "var(--surface-2)",
           maxHeight: 600,
           overflowY: "auto",
         }}
@@ -165,7 +165,7 @@ export default function NutritionAnalyzer() {
               fontSize: 12,
               lineHeight: 1.8,
               whiteSpace: "pre-wrap",
-              color: "rgba(255,255,255,0.8)",
+              color: "var(--text-800)",
             }}
           >
             {analysis}
@@ -174,7 +174,7 @@ export default function NutritionAnalyzer() {
           <p
             style={{
               fontSize: 12,
-              color: "rgba(255,255,255,0.4)",
+              color: "var(--text-400)",
               fontStyle: "italic",
             }}
           >
@@ -185,3 +185,5 @@ export default function NutritionAnalyzer() {
     </div>
   );
 }
+
+

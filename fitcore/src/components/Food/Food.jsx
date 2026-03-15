@@ -37,14 +37,14 @@ export default function Food() {
 
   return (
     <div className="animate-fadeIn">
-      <h2 style={{ margin: "0 0 20px", fontFamily: "'Syne', sans-serif", color: "white", fontSize: 18 }}>
+      <h2 style={{ margin: "0 0 20px", fontFamily: "'Syne', sans-serif", color: "var(--color-text)", fontSize: 18 }}>
         Food Nutrition Search
       </h2>
 
       {/* ── Search Box ────────────────────────────── */}
       <div
         style={{
-          background: "rgba(255,255,255,0.03)",
+          background: "var(--surface-3)",
           border: "1px solid rgba(168,255,120,0.2)",
           borderRadius: 16,
           padding: 20,
@@ -59,11 +59,11 @@ export default function Food() {
             placeholder="e.g. 'grilled chicken breast', 'brown rice', 'banana'"
             style={{
               flex: 1,
-              background: "rgba(255,255,255,0.05)",
-              border: "1px solid rgba(255,255,255,0.1)",
+              background: "var(--surface-5)",
+              border: "1px solid var(--border-3)",
               borderRadius: 10,
               padding: "12px 16px",
-              color: "white",
+              color: "var(--color-text)",
               fontSize: 14,
               fontFamily: "'DM Mono', monospace",
               outline: "none",
@@ -89,7 +89,7 @@ export default function Food() {
             {loading ? "..." : "SEARCH"}
           </button>
         </div>
-        <p style={{ margin: 0, fontSize: 11, color: "rgba(255,255,255,0.25)", letterSpacing: 1, fontFamily: "'DM Mono', monospace" }}>
+        <p style={{ margin: 0, fontSize: 11, color: "var(--text-250)", letterSpacing: 1, fontFamily: "'DM Mono', monospace" }}>
           🔍 AI-powered — fetches real nutrition data from the web
         </p>
       </div>
@@ -98,7 +98,7 @@ export default function Food() {
       {loading && (
         <div style={{ textAlign: "center", padding: "40px 0" }}>
           <div className="animate-spin" style={{ fontSize: 36, display: "inline-block", marginBottom: 12 }}>🔍</div>
-          <p style={{ color: "rgba(255,255,255,0.4)", fontSize: 13, fontFamily: "'DM Mono', monospace" }}>
+          <p style={{ color: "var(--text-400)", fontSize: 13, fontFamily: "'DM Mono', monospace" }}>
             Searching nutrition databases…
           </p>
         </div>
@@ -137,14 +137,14 @@ export default function Food() {
           {/* Name + calories */}
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 20 }}>
             <div>
-              <h3 style={{ margin: "0 0 4px", color: "white", fontFamily: "'Syne', sans-serif", fontSize: 20 }}>
+              <h3 style={{ margin: "0 0 4px", color: "var(--color-text)", fontFamily: "'Syne', sans-serif", fontSize: 20 }}>
                 {result.name}
               </h3>
-              <p style={{ margin: 0, fontSize: 12, color: "rgba(255,255,255,0.35)", fontFamily: "'DM Mono', monospace" }}>
+              <p style={{ margin: 0, fontSize: 12, color: "var(--text-350)", fontFamily: "'DM Mono', monospace" }}>
                 {result.description}
               </p>
               {result.source && (
-                <p style={{ margin: "4px 0 0", fontSize: 10, color: "rgba(255,255,255,0.2)", fontFamily: "'DM Mono', monospace" }}>
+                <p style={{ margin: "4px 0 0", fontSize: 10, color: "var(--text-200)", fontFamily: "'DM Mono', monospace" }}>
                   Source: {result.source}
                 </p>
               )}
@@ -153,7 +153,7 @@ export default function Food() {
               <div style={{ fontSize: 32, fontFamily: "'Syne', sans-serif", color: "#a8ff78", fontWeight: 800 }}>
                 {Math.round(scaleNutrient(result.calories, serving, 0))}
               </div>
-              <div style={{ fontSize: 11, color: "rgba(255,255,255,0.3)", fontFamily: "'DM Mono', monospace" }}>kcal</div>
+              <div style={{ fontSize: 11, color: "var(--text-300)", fontFamily: "'DM Mono', monospace" }}>kcal</div>
             </div>
           </div>
 
@@ -167,7 +167,7 @@ export default function Food() {
               <div
                 key={m.key}
                 style={{
-                  background: "rgba(255,255,255,0.04)",
+                  background: "var(--surface-4)",
                   borderRadius: 10,
                   padding: "12px 16px",
                   textAlign: "center",
@@ -176,7 +176,7 @@ export default function Food() {
                 <div style={{ fontSize: 22, fontFamily: "'Syne', sans-serif", color: m.color, fontWeight: 700 }}>
                   {scaleNutrient(result[m.key], serving)}g
                 </div>
-                <div style={{ fontSize: 11, color: "rgba(255,255,255,0.35)", marginTop: 2, fontFamily: "'DM Mono', monospace" }}>
+                <div style={{ fontSize: 11, color: "var(--text-350)", marginTop: 2, fontFamily: "'DM Mono', monospace" }}>
                   {m.label}
                 </div>
               </div>
@@ -186,9 +186,9 @@ export default function Food() {
           {/* Extra nutrients */}
           {(result.fiber || result.sugar || result.sodium) ? (
             <div style={{ display: "flex", gap: 16, marginBottom: 20 }}>
-              {result.fiber  ? <span style={{ fontSize: 11, color: "rgba(255,255,255,0.3)", fontFamily: "'DM Mono', monospace" }}>Fiber: {scaleNutrient(result.fiber, serving)}g</span>  : null}
-              {result.sugar  ? <span style={{ fontSize: 11, color: "rgba(255,255,255,0.3)", fontFamily: "'DM Mono', monospace" }}>Sugar: {scaleNutrient(result.sugar, serving)}g</span>  : null}
-              {result.sodium ? <span style={{ fontSize: 11, color: "rgba(255,255,255,0.3)", fontFamily: "'DM Mono', monospace" }}>Sodium: {scaleNutrient(result.sodium, serving)}mg</span> : null}
+              {result.fiber  ? <span style={{ fontSize: 11, color: "var(--text-300)", fontFamily: "'DM Mono', monospace" }}>Fiber: {scaleNutrient(result.fiber, serving)}g</span>  : null}
+              {result.sugar  ? <span style={{ fontSize: 11, color: "var(--text-300)", fontFamily: "'DM Mono', monospace" }}>Sugar: {scaleNutrient(result.sugar, serving)}g</span>  : null}
+              {result.sodium ? <span style={{ fontSize: 11, color: "var(--text-300)", fontFamily: "'DM Mono', monospace" }}>Sodium: {scaleNutrient(result.sodium, serving)}mg</span> : null}
             </div>
           ) : null}
 
@@ -203,11 +203,11 @@ export default function Food() {
                 min="1" max="1000"
                 style={{
                   width: 80,
-                  background: "rgba(255,255,255,0.08)",
-                  border: "1px solid rgba(255,255,255,0.15)",
+                  background: "var(--surface-6)",
+                  border: "1px solid var(--border-4)",
                   borderRadius: 8,
                   padding: "8px 12px",
-                  color: "white",
+                  color: "var(--color-text)",
                   fontSize: 16,
                   fontFamily: "'DM Mono', monospace",
                   outline: "none",
@@ -225,9 +225,9 @@ export default function Food() {
                     cursor: "pointer",
                     fontFamily: "'DM Mono', monospace",
                     transition: "all 0.2s",
-                    borderColor: serving === s ? "#a8ff78" : "rgba(255,255,255,0.1)",
+                    borderColor: serving === s ? "#a8ff78" : "var(--border-3)",
                     background:  serving === s ? "rgba(168,255,120,0.12)" : "transparent",
-                    color:       serving === s ? "#a8ff78" : "rgba(255,255,255,0.4)",
+                    color:       serving === s ? "#a8ff78" : "var(--text-400)",
                   }}
                 >
                   {s}g
@@ -262,8 +262,8 @@ export default function Food() {
       {foodLog.length > 0 && (
         <div
           style={{
-            background: "rgba(255,255,255,0.02)",
-            border: "1px solid rgba(255,255,255,0.06)",
+            background: "var(--surface-2)",
+            border: "1px solid var(--border-2)",
             borderRadius: 16,
             padding: 20,
             overflowX: "auto",
@@ -280,9 +280,9 @@ export default function Food() {
                       padding: "8px 12px",
                       textAlign: "left",
                       fontSize: 10,
-                      color: "rgba(255,255,255,0.3)",
+                      color: "var(--text-300)",
                       letterSpacing: 2,
-                      borderBottom: "1px solid rgba(255,255,255,0.06)",
+                      borderBottom: "1px solid var(--border-2)",
                     }}
                   >
                     {h}
@@ -293,12 +293,12 @@ export default function Food() {
             <tbody>
               {foodLog.map((item) => (
                 <tr key={item.id}>
-                  <td style={{ padding: "10px 12px", color: "white" }}>{item.name}</td>
-                  <td style={{ padding: "10px 12px", color: "rgba(255,255,255,0.4)" }}>{item.serving}g</td>
+                  <td style={{ padding: "10px 12px", color: "var(--color-text)" }}>{item.name}</td>
+                  <td style={{ padding: "10px 12px", color: "var(--text-400)" }}>{item.serving}g</td>
                   <td style={{ padding: "10px 12px", color: "#a8ff78", fontWeight: 600 }}>{item.calories}</td>
-                  <td style={{ padding: "10px 12px", color: "rgba(255,255,255,0.6)" }}>{item.protein}g</td>
-                  <td style={{ padding: "10px 12px", color: "rgba(255,255,255,0.6)" }}>{item.carbs}g</td>
-                  <td style={{ padding: "10px 12px", color: "rgba(255,255,255,0.6)" }}>{item.fat}g</td>
+                  <td style={{ padding: "10px 12px", color: "var(--text-600)" }}>{item.protein}g</td>
+                  <td style={{ padding: "10px 12px", color: "var(--text-600)" }}>{item.carbs}g</td>
+                  <td style={{ padding: "10px 12px", color: "var(--text-600)" }}>{item.fat}g</td>
                   <td style={{ padding: "10px 12px" }}>
                     <button
                       onClick={() => removeFood(item.id)}
@@ -311,7 +311,7 @@ export default function Food() {
               ))}
               {/* Totals row */}
               <tr style={{ borderTop: "1px solid rgba(168,255,120,0.2)" }}>
-                <td colSpan={2} style={{ padding: "10px 12px", color: "rgba(255,255,255,0.5)", fontSize: 10, letterSpacing: 1 }}>
+                <td colSpan={2} style={{ padding: "10px 12px", color: "var(--text-500)", fontSize: 10, letterSpacing: 1 }}>
                   TOTAL
                 </td>
                 <td style={{ padding: "10px 12px", color: "#a8ff78", fontWeight: 700 }}>{Math.round(totals.calories)}</td>
@@ -327,3 +327,4 @@ export default function Food() {
     </div>
   );
 }
+

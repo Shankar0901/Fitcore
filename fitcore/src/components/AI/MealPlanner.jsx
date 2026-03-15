@@ -3,7 +3,7 @@
 // =============================================
 
 import { useState } from "react";
-import geminiService from "../../utils/geminiService";
+import groqService from "../../utils/groqService";
 
 export default function MealPlanner() {
   const [preferences, setPreferences] = useState("");
@@ -22,7 +22,7 @@ export default function MealPlanner() {
     setSuggestions("");
 
     try {
-      const result = await geminiService.mealPlanner(preferences);
+      const result = await groqService.mealPlanner(preferences);
       setSuggestions(result);
     } catch (err) {
       setError(err.message);
@@ -45,8 +45,8 @@ export default function MealPlanner() {
         style={{
           padding: 24,
           borderRadius: "var(--radius-lg)",
-          border: "1px solid rgba(255,255,255,0.1)",
-          background: "rgba(255,255,255,0.02)",
+          border: "1px solid var(--border-3)",
+          background: "var(--surface-2)",
         }}
       >
         <h3
@@ -70,8 +70,8 @@ export default function MealPlanner() {
             minHeight: 120,
             padding: 12,
             borderRadius: "var(--radius-md)",
-            border: "1px solid rgba(255,255,255,0.1)",
-            background: "rgba(255,255,255,0.03)",
+            border: "1px solid var(--border-3)",
+            background: "var(--surface-3)",
             color: "var(--color-text)",
             fontSize: 12,
             fontFamily: "'DM Mono', monospace",
@@ -80,7 +80,7 @@ export default function MealPlanner() {
             marginBottom: 16,
           }}
           onFocus={(e) => (e.target.style.borderColor = "rgba(168,255,120,0.5)")}
-          onBlur={(e) => (e.target.style.borderColor = "rgba(255,255,255,0.1)")}
+          onBlur={(e) => (e.target.style.borderColor = "var(--border-3)")}
         />
 
         {error && (
@@ -127,8 +127,8 @@ export default function MealPlanner() {
         style={{
           padding: 24,
           borderRadius: "var(--radius-lg)",
-          border: "1px solid rgba(255,255,255,0.1)",
-          background: "rgba(255,255,255,0.02)",
+          border: "1px solid var(--border-3)",
+          background: "var(--surface-2)",
           maxHeight: 600,
           overflowY: "auto",
         }}
@@ -151,7 +151,7 @@ export default function MealPlanner() {
               fontSize: 12,
               lineHeight: 1.8,
               whiteSpace: "pre-wrap",
-              color: "rgba(255,255,255,0.8)",
+              color: "var(--text-800)",
             }}
           >
             {suggestions}
@@ -160,7 +160,7 @@ export default function MealPlanner() {
           <p
             style={{
               fontSize: 12,
-              color: "rgba(255,255,255,0.4)",
+              color: "var(--text-400)",
               fontStyle: "italic",
             }}
           >
@@ -171,3 +171,5 @@ export default function MealPlanner() {
     </div>
   );
 }
+
+

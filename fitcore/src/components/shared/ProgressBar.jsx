@@ -25,7 +25,7 @@ export default function ProgressBar({
     <div
       style={{
         height,
-        background: "rgba(255,255,255,0.08)",
+        background: "var(--surface-6)",
         borderRadius: height / 2,
         overflow: "hidden",
       }}
@@ -42,3 +42,4 @@ export default function ProgressBar({
     </div>
   );
 }
+

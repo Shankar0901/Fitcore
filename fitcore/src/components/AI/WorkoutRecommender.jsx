@@ -3,7 +3,7 @@
 // =============================================
 
 import { useState } from "react";
-import geminiService from "../../utils/geminiService";
+import groqService from "../../utils/groqService";
 
 export default function WorkoutRecommender() {
   const [goals, setGoals] = useState("");
@@ -24,7 +24,7 @@ export default function WorkoutRecommender() {
     setWorkout("");
 
     try {
-      const result = await geminiService.recommendWorkout(goals, fitnessLevel, timeAvailable);
+      const result = await groqService.recommendWorkout(goals, fitnessLevel, timeAvailable);
       setWorkout(result);
     } catch (err) {
       setError(err.message);
@@ -47,8 +47,8 @@ export default function WorkoutRecommender() {
         style={{
           padding: 24,
           borderRadius: "var(--radius-lg)",
-          border: "1px solid rgba(255,255,255,0.1)",
-          background: "rgba(255,255,255,0.02)",
+          border: "1px solid var(--border-3)",
+          background: "var(--surface-2)",
         }}
       >
         <h3
@@ -71,7 +71,7 @@ export default function WorkoutRecommender() {
               fontSize: 11,
               fontWeight: 600,
               marginBottom: 8,
-              color: "rgba(255,255,255,0.6)",
+              color: "var(--text-600)",
               textTransform: "uppercase",
               letterSpacing: 1,
             }}
@@ -87,8 +87,8 @@ export default function WorkoutRecommender() {
               minHeight: 80,
               padding: 12,
               borderRadius: "var(--radius-md)",
-              border: "1px solid rgba(255,255,255,0.1)",
-              background: "rgba(255,255,255,0.03)",
+              border: "1px solid var(--border-3)",
+              background: "var(--surface-3)",
               color: "var(--color-text)",
               fontSize: 12,
               fontFamily: "'DM Mono', monospace",
@@ -96,7 +96,7 @@ export default function WorkoutRecommender() {
               outline: "none",
             }}
             onFocus={(e) => (e.target.style.borderColor = "rgba(168,255,120,0.5)")}
-            onBlur={(e) => (e.target.style.borderColor = "rgba(255,255,255,0.1)")}
+            onBlur={(e) => (e.target.style.borderColor = "var(--border-3)")}
           />
         </div>
 
@@ -108,7 +108,7 @@ export default function WorkoutRecommender() {
               fontSize: 11,
               fontWeight: 600,
               marginBottom: 8,
-              color: "rgba(255,255,255,0.6)",
+              color: "var(--text-600)",
               textTransform: "uppercase",
               letterSpacing: 1,
             }}
@@ -122,8 +122,8 @@ export default function WorkoutRecommender() {
               width: "100%",
               padding: "10px 12px",
               borderRadius: "var(--radius-md)",
-              border: "1px solid rgba(255,255,255,0.1)",
-              background: "rgba(255,255,255,0.03)",
+              border: "1px solid var(--border-3)",
+              background: "var(--surface-3)",
               color: "var(--color-text)",
               fontSize: 12,
               fontFamily: "'DM Mono', monospace",
@@ -145,7 +145,7 @@ export default function WorkoutRecommender() {
               fontSize: 11,
               fontWeight: 600,
               marginBottom: 8,
-              color: "rgba(255,255,255,0.6)",
+              color: "var(--text-600)",
               textTransform: "uppercase",
               letterSpacing: 1,
             }}
@@ -162,15 +162,15 @@ export default function WorkoutRecommender() {
               width: "100%",
               padding: "10px 12px",
               borderRadius: "var(--radius-md)",
-              border: "1px solid rgba(255,255,255,0.1)",
-              background: "rgba(255,255,255,0.03)",
+              border: "1px solid var(--border-3)",
+              background: "var(--surface-3)",
               color: "var(--color-text)",
               fontSize: 12,
               fontFamily: "'DM Mono', monospace",
               outline: "none",
             }}
             onFocus={(e) => (e.target.style.borderColor = "rgba(168,255,120,0.5)")}
-            onBlur={(e) => (e.target.style.borderColor = "rgba(255,255,255,0.1)")}
+            onBlur={(e) => (e.target.style.borderColor = "var(--border-3)")}
           />
         </div>
 
@@ -218,8 +218,8 @@ export default function WorkoutRecommender() {
         style={{
           padding: 24,
           borderRadius: "var(--radius-lg)",
-          border: "1px solid rgba(255,255,255,0.1)",
-          background: "rgba(255,255,255,0.02)",
+          border: "1px solid var(--border-3)",
+          background: "var(--surface-2)",
           maxHeight: 600,
           overflowY: "auto",
         }}
@@ -242,7 +242,7 @@ export default function WorkoutRecommender() {
               fontSize: 12,
               lineHeight: 1.8,
               whiteSpace: "pre-wrap",
-              color: "rgba(255,255,255,0.8)",
+              color: "var(--text-800)",
             }}
           >
             {workout}
@@ -251,7 +251,7 @@ export default function WorkoutRecommender() {
           <p
             style={{
               fontSize: 12,
-              color: "rgba(255,255,255,0.4)",
+              color: "var(--text-400)",
               fontStyle: "italic",
             }}
           >
@@ -262,3 +262,5 @@ export default function WorkoutRecommender() {
     </div>
   );
 }
+
+

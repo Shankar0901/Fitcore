@@ -3,7 +3,7 @@
 // =============================================
 
 import { useState } from "react";
-import geminiService from "../../utils/geminiService";
+import groqService from "../../utils/groqService";
 
 export default function HealthChat() {
   const [messages, setMessages] = useState([
@@ -25,7 +25,7 @@ export default function HealthChat() {
     setLoading(true);
 
     try {
-      const response = await geminiService.healthChat(input);
+      const response = await groqService.healthChat(input);
       const assistantMessage = { role: "assistant", content: response };
       setMessages((prev) => [...prev, assistantMessage]);
     } catch (error) {
@@ -53,8 +53,8 @@ export default function HealthChat() {
         flexDirection: "column",
         height: "calc(100vh - 200px)",
         borderRadius: "var(--radius-lg)",
-        border: "1px solid rgba(255,255,255,0.1)",
-        background: "rgba(255,255,255,0.02)",
+        border: "1px solid var(--border-3)",
+        background: "var(--surface-2)",
         overflow: "hidden",
       }}
     >
@@ -62,8 +62,8 @@ export default function HealthChat() {
       <div
         style={{
           padding: "20px 24px",
-          borderBottom: "1px solid rgba(255,255,255,0.1)",
-          background: "rgba(255,255,255,0.02)",
+          borderBottom: "1px solid var(--border-3)",
+          background: "var(--surface-2)",
         }}
       >
         <h3
@@ -80,7 +80,7 @@ export default function HealthChat() {
         <p
           style={{
             fontSize: 11,
-            color: "rgba(255,255,255,0.4)",
+            color: "var(--text-400)",
             margin: "4px 0 0",
           }}
         >
@@ -121,7 +121,7 @@ export default function HealthChat() {
                   msg.role === "user"
                     ? "1px solid rgba(168,255,120,0.3)"
                     : "1px solid rgba(120,184,255,0.3)",
-                color: "rgba(255,255,255,0.9)",
+                color: "var(--text-900)",
                 fontSize: 12,
                 lineHeight: 1.6,
                 whiteSpace: "pre-wrap",
@@ -160,8 +160,8 @@ export default function HealthChat() {
       <div
         style={{
           padding: "16px 24px",
-          borderTop: "1px solid rgba(255,255,255,0.1)",
-          background: "rgba(255,255,255,0.01)",
+          borderTop: "1px solid var(--border-3)",
+          background: "var(--surface-1)",
           display: "flex",
           gap: 8,
         }}
@@ -178,8 +178,8 @@ export default function HealthChat() {
             maxHeight: 100,
             padding: "10px 12px",
             borderRadius: "var(--radius-md)",
-            border: "1px solid rgba(255,255,255,0.1)",
-            background: "rgba(255,255,255,0.03)",
+            border: "1px solid var(--border-3)",
+            background: "var(--surface-3)",
             color: "var(--color-text)",
             fontSize: 12,
             fontFamily: "'DM Mono', monospace",
@@ -189,7 +189,7 @@ export default function HealthChat() {
             cursor: loading ? "not-allowed" : "text",
           }}
           onFocus={(e) => (e.target.style.borderColor = "rgba(168,255,120,0.5)")}
-          onBlur={(e) => (e.target.style.borderColor = "rgba(255,255,255,0.1)")}
+          onBlur={(e) => (e.target.style.borderColor = "var(--border-3)")}
         />
         <button
           onClick={handleSendMessage}
@@ -219,3 +219,5 @@ export default function HealthChat() {
     </div>
   );
 }
+
+

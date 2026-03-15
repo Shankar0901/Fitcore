@@ -37,7 +37,7 @@ export default function MacroRing({
         <circle
           cx={cx} cy={cy} r={r}
           fill="none"
-          stroke="rgba(255,255,255,0.08)"
+          stroke="var(--surface-6)"
           strokeWidth={stroke}
         />
         {/* Progress */}
@@ -55,7 +55,7 @@ export default function MacroRing({
         <text
           x={cx} y={cy + 4}
           textAnchor="middle"
-          fill="white"
+          fill="var(--color-text)"
           fontSize={size * 0.18}
           fontWeight="700"
           fontFamily="'DM Mono', monospace"
@@ -66,7 +66,7 @@ export default function MacroRing({
         <text
           x={cx} y={cy + size * 0.2}
           textAnchor="middle"
-          fill="rgba(255,255,255,0.4)"
+          fill="var(--text-400)"
           fontSize={size * 0.11}
           fontFamily="'DM Mono', monospace"
         >
@@ -76,7 +76,7 @@ export default function MacroRing({
 
       <span style={{
         fontSize: 11,
-        color: "rgba(255,255,255,0.5)",
+        color: "var(--text-500)",
         fontFamily: "'DM Mono', monospace",
         letterSpacing: 1,
         textTransform: "uppercase",
@@ -86,3 +86,4 @@ export default function MacroRing({
     </div>
   );
 }
+

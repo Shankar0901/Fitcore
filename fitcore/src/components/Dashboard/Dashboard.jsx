@@ -43,7 +43,7 @@ export default function Dashboard() {
           {caloriesLeft}
         </div>
 
-        <p style={{ margin: 0, fontSize: 12, color: "rgba(255,255,255,0.3)", fontFamily: "'DM Mono', monospace" }}>
+        <p style={{ margin: 0, fontSize: 12, color: "var(--text-300)", fontFamily: "'DM Mono', monospace" }}>
           of {DAILY_GOALS.calories} kcal goal · consumed {Math.round(totals.calories)} kcal
         </p>
 
@@ -74,8 +74,8 @@ export default function Dashboard() {
           <div
             key={m.key}
             style={{
-              background: "rgba(255,255,255,0.03)",
-              border: "1px solid rgba(255,255,255,0.06)",
+              background: "var(--surface-3)",
+              border: "1px solid var(--border-2)",
               borderRadius: 16,
               padding: "16px 8px",
               display: "flex",
@@ -91,7 +91,7 @@ export default function Dashboard() {
               label={m.label}
               unit={m.unit}
             />
-            <div style={{ fontSize: 10, color: "rgba(255,255,255,0.2)", fontFamily: "'DM Mono', monospace" }}>
+            <div style={{ fontSize: 10, color: "var(--text-200)", fontFamily: "'DM Mono', monospace" }}>
               goal: {m.goal}{m.unit}
             </div>
           </div>
@@ -100,8 +100,8 @@ export default function Dashboard() {
         {/* Water ring from habits */}
         <div
           style={{
-            background: "rgba(255,255,255,0.03)",
-            border: "1px solid rgba(255,255,255,0.06)",
+            background: "var(--surface-3)",
+            border: "1px solid var(--border-2)",
             borderRadius: 16,
             padding: "16px 8px",
             display: "flex",
@@ -117,7 +117,7 @@ export default function Dashboard() {
             label="WATER"
             unit="gl"
           />
-          <div style={{ fontSize: 10, color: "rgba(255,255,255,0.2)", fontFamily: "'DM Mono', monospace" }}>
+          <div style={{ fontSize: 10, color: "var(--text-200)", fontFamily: "'DM Mono', monospace" }}>
             goal: {DAILY_GOALS.water}gl
           </div>
         </div>
@@ -126,8 +126,8 @@ export default function Dashboard() {
       {/* ── Today's Food Log ──────────────────────── */}
       <div
         style={{
-          background: "rgba(255,255,255,0.02)",
-          border: "1px solid rgba(255,255,255,0.06)",
+          background: "var(--surface-2)",
+          border: "1px solid var(--border-2)",
           borderRadius: 16,
           padding: 20,
         }}
@@ -153,7 +153,7 @@ export default function Dashboard() {
         {foodLog.length === 0 ? (
           <p
             style={{
-              color: "rgba(255,255,255,0.2)",
+              color: "var(--text-200)",
               fontSize: 13,
               textAlign: "center",
               padding: "24px 0",
@@ -172,12 +172,12 @@ export default function Dashboard() {
                 justifyContent: "space-between",
                 alignItems: "center",
                 padding: "10px 0",
-                borderBottom: "1px solid rgba(255,255,255,0.04)",
+                borderBottom: "1px solid var(--border-1)",
               }}
             >
               <div>
-                <div style={{ fontSize: 13, color: "white", fontFamily: "'DM Mono', monospace" }}>{item.name}</div>
-                <div style={{ fontSize: 11, color: "rgba(255,255,255,0.3)", fontFamily: "'DM Mono', monospace" }}>
+                <div style={{ fontSize: 13, color: "var(--color-text)", fontFamily: "'DM Mono', monospace" }}>{item.name}</div>
+                <div style={{ fontSize: 11, color: "var(--text-300)", fontFamily: "'DM Mono', monospace" }}>
                   {item.serving}g serving
                 </div>
               </div>
@@ -185,7 +185,7 @@ export default function Dashboard() {
                 <span style={{ fontSize: 13, color: "#a8ff78", fontFamily: "'DM Mono', monospace", fontWeight: 600 }}>
                   {item.calories} kcal
                 </span>
-                <span style={{ fontSize: 11, color: "rgba(255,255,255,0.3)", fontFamily: "'DM Mono', monospace" }}>
+                <span style={{ fontSize: 11, color: "var(--text-300)", fontFamily: "'DM Mono', monospace" }}>
                   P:{item.protein}g C:{item.carbs}g F:{item.fat}g
                 </span>
                 <button
@@ -198,6 +198,19 @@ export default function Dashboard() {
             </div>
           ))
         )}
+      </div>
+
+      <div
+        style={{
+          marginTop: 18,
+          textAlign: "center",
+          fontSize: 11,
+          letterSpacing: 1,
+          color: "var(--text-300)",
+          fontFamily: "'DM Mono', monospace",
+        }}
+      >
+        Powered by Shankart
       </div>
     </div>
   );

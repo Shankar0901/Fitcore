@@ -1,27 +1,18 @@
 // =============================================
-// FitCore — Nutrition API Service
+// FitCore � Nutrition API Service (Groq)
 // =============================================
 
-import { GoogleGenerativeAI } from "@google/generative-ai";
-
-const API_KEY = process.env.REACT_APP_GEMINI_API_KEY || "";
-const client = new GoogleGenerativeAI(API_KEY);
-const model = client.getGenerativeModel({ model: "gemini-2.0-flash" });
+import { groqChat } from "./groqService";
 
 /**
- * Search for nutritional data of a food item using Gemini API
+ * Search for nutritional data of a food item using Groq API
  *
- * @param {string} foodItem — e.g. "chicken breast grilled"
+ * @param {string} foodItem � e.g. "chicken breast grilled"
  * @returns {Promise<Object>} Parsed nutrition object
  */
 export async function searchFoodNutrition(foodItem) {
-  console.log("🔍 Searching nutrition data for:", foodItem);
-  console.log("🔑 API Key loaded:", process.env.REACT_APP_GEMINI_API_KEY ? "✅ Yes" : "❌ No");
-  
-  if (!process.env.REACT_APP_GEMINI_API_KEY) {
-    throw new Error("Gemini API key not found. Check your .env file.");
-  }
-  
+  console.log("Searching nutrition data for:", foodItem);
+
   const prompt = `You are a nutrition expert. Find detailed nutritional information for: "${foodItem}"
 
 Return ONLY a valid JSON object (no markdown, no explanation):
@@ -41,25 +32,20 @@ Return ONLY a valid JSON object (no markdown, no explanation):
 }`;
 
   try {
-    console.log("📤 Sending request to Gemini API...");
-    const result = await model.generateContent(prompt);
-    const responseText = result.response.text();
-    
-    console.log("📝 Raw response:", responseText);
-    
+    const responseText = await groqChat({
+      user: prompt,
+      temperature: 0.1,
+      maxTokens: 700,
+    });
+
     // Strip markdown fences if present
     const clean = responseText.replace(/```json|```/gi, "").trim();
-    
+
     const parsed = JSON.parse(clean);
-    console.log("✅ Parsed nutrition data:", parsed);
+    console.log("Parsed nutrition data:", parsed);
     return parsed;
   } catch (error) {
-    console.error("❌ Nutrition search error:", error);
-    console.error("Error details:", {
-      message: error.message,
-      code: error.code,
-      status: error.status,
-    });
+    console.error("Nutrition search error:", error);
     throw new Error("Failed to fetch nutrition data. Please try again.");
   }
 }

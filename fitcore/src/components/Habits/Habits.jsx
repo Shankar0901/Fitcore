@@ -23,14 +23,14 @@ function HabitCard({ habit }) {
   return (
     <div
       style={{
-        background: "rgba(255,255,255,0.03)",
-        border: "1px solid rgba(255,255,255,0.06)",
+        background: "var(--surface-3)",
+        border: "1px solid var(--border-2)",
         borderRadius: 16,
         padding: 20,
       }}
     >
       <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 10 }}>
-        <span style={{ fontSize: 14, color: "rgba(255,255,255,0.7)", fontFamily: "'DM Mono', monospace" }}>
+        <span style={{ fontSize: 14, color: "var(--text-700)", fontFamily: "'DM Mono', monospace" }}>
           {habit.icon} {habit.label}
         </span>
         <span style={{ fontSize: 14, color: scoreColor(value, habit.max), fontFamily: "'DM Mono', monospace", fontWeight: 700 }}>
@@ -51,10 +51,10 @@ function HabitCard({ habit }) {
           style={{
             flex: 1,
             padding: "8px 0",
-            background: "rgba(255,255,255,0.06)",
-            border: "1px solid rgba(255,255,255,0.1)",
+            background: "var(--surface-5)",
+            border: "1px solid var(--border-3)",
             borderRadius: 8,
-            color: "white",
+            color: "var(--color-text)",
             cursor: "pointer",
             fontSize: 18,
             fontFamily: "monospace",
@@ -80,7 +80,7 @@ function HabitCard({ habit }) {
         </button>
       </div>
 
-      <div style={{ marginTop: 8, fontSize: 10, color: "rgba(255,255,255,0.2)", fontFamily: "'DM Mono', monospace", textAlign: "right" }}>
+      <div style={{ marginTop: 8, fontSize: 10, color: "var(--text-200)", fontFamily: "'DM Mono', monospace", textAlign: "right" }}>
         max: {habit.max} {habit.unit}
       </div>
     </div>
@@ -94,14 +94,14 @@ export default function Habits() {
   return (
     <div className="animate-fadeIn">
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 20 }}>
-        <h2 style={{ margin: 0, fontFamily: "'Syne', sans-serif", color: "white", fontSize: 18 }}>
+        <h2 style={{ margin: 0, fontFamily: "'Syne', sans-serif", color: "var(--color-text)", fontSize: 18 }}>
           Daily Habits
         </h2>
         <div style={{ textAlign: "right" }}>
           <div style={{ fontSize: 28, fontFamily: "'Syne', sans-serif", color: score >= 70 ? "#a8ff78" : score >= 40 ? "#ffd678" : "#ff7878", fontWeight: 800 }}>
             {score}%
           </div>
-          <div style={{ fontSize: 10, color: "rgba(255,255,255,0.3)", fontFamily: "'DM Mono', monospace", letterSpacing: 1 }}>
+          <div style={{ fontSize: 10, color: "var(--text-300)", fontFamily: "'DM Mono', monospace", letterSpacing: 1 }}>
             DAILY SCORE
           </div>
         </div>
@@ -139,10 +139,10 @@ export default function Habits() {
             return (
               <div key={h.id} style={{ textAlign: "center", minWidth: 56 }}>
                 <div style={{ fontSize: 26, marginBottom: 6 }}>{h.icon}</div>
-                <div style={{ width: 48, height: 6, background: "rgba(255,255,255,0.08)", borderRadius: 3, margin: "0 auto 4px" }}>
+                <div style={{ width: 48, height: 6, background: "var(--surface-6)", borderRadius: 3, margin: "0 auto 4px" }}>
                   <div style={{ height: "100%", width: `${p}%`, background: col, borderRadius: 3 }} />
                 </div>
-                <div style={{ fontSize: 10, color: "rgba(255,255,255,0.3)", fontFamily: "'DM Mono', monospace" }}>
+                <div style={{ fontSize: 10, color: "var(--text-300)", fontFamily: "'DM Mono', monospace" }}>
                   {val} / {h.max}
                 </div>
                 <div style={{ fontSize: 9, color: col, fontFamily: "'DM Mono', monospace", marginTop: 2 }}>

@@ -1,5 +1,5 @@
 // =============================================
-// FitCore — Header + Navigation
+// FitCore � Header + Navigation
 // =============================================
 
 import { useApp } from "../../context/AppContext";
@@ -8,7 +8,7 @@ import { formatTodayDate } from "../../utils/helpers";
 import { signOut } from "firebase/auth";
 import { auth } from "../../utils/firebaseConfig";
 
-export default function Header({ onLogout }) {
+export default function Header({ onLogout, theme, onToggleTheme }) {
   const { state: { activeTab }, setTab } = useApp();
 
   const handleLogout = async () => {
@@ -23,7 +23,7 @@ export default function Header({ onLogout }) {
   return (
     <header
       style={{
-        borderBottom: "1px solid rgba(255,255,255,0.06)",
+        borderBottom: "1px solid var(--border-2)",
         padding: "20px 24px",
         display: "flex",
         justifyContent: "space-between",
@@ -32,7 +32,7 @@ export default function Header({ onLogout }) {
         gap: 12,
         position: "sticky",
         top: 0,
-        background: "rgba(10,10,15,0.95)",
+        background: "color-mix(in srgb, var(--color-bg) 90%, transparent)",
         backdropFilter: "blur(12px)",
         zIndex: 100,
       }}
@@ -56,7 +56,7 @@ export default function Header({ onLogout }) {
           style={{
             margin: "2px 0 0",
             fontSize: 11,
-            color: "rgba(255,255,255,0.3)",
+            color: "var(--text-300)",
             letterSpacing: 2,
             fontFamily: "'DM Mono', monospace",
           }}
@@ -83,9 +83,9 @@ export default function Header({ onLogout }) {
                 fontFamily: "'DM Mono', monospace",
                 textTransform: "uppercase",
                 transition: "all 0.2s",
-                borderColor: active ? "#a8ff78" : "rgba(255,255,255,0.1)",
+                borderColor: active ? "#a8ff78" : "var(--border-3)",
                 background: active ? "rgba(168,255,120,0.12)" : "transparent",
-                color: active ? "#a8ff78" : "rgba(255,255,255,0.4)",
+                color: active ? "#a8ff78" : "var(--text-400)",
                 whiteSpace: "nowrap",
               }}
             >
@@ -96,34 +96,55 @@ export default function Header({ onLogout }) {
         })}
       </nav>
 
-      {/* Logout Button */}
-      <button
-        onClick={handleLogout}
-        style={{
-          padding: "6px 16px",
-          borderRadius: 20,
-          border: "1px solid rgba(255,120,120,0.3)",
-          background: "rgba(255,120,120,0.08)",
-          color: "#ff7878",
-          fontSize: 11,
-          letterSpacing: 1,
-          cursor: "pointer",
-          fontFamily: "'DM Mono', monospace",
-          textTransform: "uppercase",
-          transition: "all 0.2s",
-          whiteSpace: "nowrap",
-        }}
-        onMouseEnter={(e) => {
-          e.target.style.borderColor = "#ff7878";
-          e.target.style.background = "rgba(255,120,120,0.12)";
-        }}
-        onMouseLeave={(e) => {
-          e.target.style.borderColor = "rgba(255,120,120,0.3)";
-          e.target.style.background = "rgba(255,120,120,0.08)";
-        }}
-      >
-        🚪 Logout
-      </button>
+      <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
+        <button
+          onClick={onToggleTheme}
+          style={{
+            padding: "6px 14px",
+            borderRadius: 20,
+            border: "1px solid var(--border-3)",
+            background: "var(--surface-3)",
+            color: "var(--text-700)",
+            fontSize: 11,
+            letterSpacing: 1,
+            cursor: "pointer",
+            fontFamily: "'DM Mono', monospace",
+            textTransform: "uppercase",
+            transition: "all 0.2s",
+            whiteSpace: "nowrap",
+          }}
+        >
+          {theme === "dark" ? "Light Mode" : "Dark Mode"}
+        </button>
+
+        <button
+          onClick={handleLogout}
+          style={{
+            padding: "6px 16px",
+            borderRadius: 20,
+            border: "1px solid rgba(255,120,120,0.3)",
+            background: "rgba(255,120,120,0.08)",
+            color: "#ff7878",
+            fontSize: 11,
+            letterSpacing: 1,
+            cursor: "pointer",
+            fontFamily: "'DM Mono', monospace",
+            textTransform: "uppercase",
+            transition: "all 0.2s",
+            whiteSpace: "nowrap",
+          }}
+          onMouseEnter={(e) => {
+            e.target.style.borderColor = "#ff7878";
+            e.target.style.background = "rgba(255,120,120,0.12)";
+          }}
+          onMouseLeave={(e) => {
+            e.target.style.borderColor = "rgba(255,120,120,0.3)";
+            e.target.style.background = "rgba(255,120,120,0.08)";
+          }}
+        >
+          Logout
+        </button>
+      </div>
     </header>
   );
 }

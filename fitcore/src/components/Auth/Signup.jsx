@@ -67,8 +67,8 @@ export default function Signup({ onSignupSuccess, onSwitchToLogin }) {
           maxWidth: 400,
           padding: "40px",
           borderRadius: "var(--radius-xl)",
-          border: "1px solid rgba(255,255,255,0.1)",
-          background: "rgba(10,10,15,0.8)",
+          border: "1px solid var(--border-3)",
+          background: "color-mix(in srgb, var(--color-bg) 88%, transparent)",
           backdropFilter: "blur(20px)",
           animation: "fadeIn 0.5s ease",
         }}
@@ -91,7 +91,7 @@ export default function Signup({ onSignupSuccess, onSwitchToLogin }) {
         <p
           style={{
             textAlign: "center",
-            color: "rgba(255,255,255,0.5)",
+            color: "var(--text-500)",
             fontSize: 12,
             marginBottom: 32,
             letterSpacing: 1,
@@ -110,7 +110,7 @@ export default function Signup({ onSignupSuccess, onSwitchToLogin }) {
                 fontSize: 11,
                 fontWeight: 600,
                 marginBottom: 8,
-                color: "rgba(255,255,255,0.6)",
+                color: "var(--text-600)",
                 textTransform: "uppercase",
                 letterSpacing: 1,
               }}
@@ -127,8 +127,8 @@ export default function Signup({ onSignupSuccess, onSwitchToLogin }) {
                 width: "100%",
                 padding: "12px 16px",
                 borderRadius: "var(--radius-md)",
-                border: "1px solid rgba(255,255,255,0.1)",
-                background: "rgba(255,255,255,0.03)",
+                border: "1px solid var(--border-3)",
+                background: "var(--surface-3)",
                 color: "var(--color-text)",
                 fontSize: 14,
                 fontFamily: "'DM Mono', monospace",
@@ -136,7 +136,7 @@ export default function Signup({ onSignupSuccess, onSwitchToLogin }) {
                 outline: "none",
               }}
               onFocus={(e) => (e.target.style.borderColor = "rgba(168,255,120,0.5)")}
-              onBlur={(e) => (e.target.style.borderColor = "rgba(255,255,255,0.1)")}
+              onBlur={(e) => (e.target.style.borderColor = "var(--border-3)")}
             />
           </div>
 
@@ -148,7 +148,7 @@ export default function Signup({ onSignupSuccess, onSwitchToLogin }) {
                 fontSize: 11,
                 fontWeight: 600,
                 marginBottom: 8,
-                color: "rgba(255,255,255,0.6)",
+                color: "var(--text-600)",
                 textTransform: "uppercase",
                 letterSpacing: 1,
               }}
@@ -165,8 +165,8 @@ export default function Signup({ onSignupSuccess, onSwitchToLogin }) {
                 width: "100%",
                 padding: "12px 16px",
                 borderRadius: "var(--radius-md)",
-                border: "1px solid rgba(255,255,255,0.1)",
-                background: "rgba(255,255,255,0.03)",
+                border: "1px solid var(--border-3)",
+                background: "var(--surface-3)",
                 color: "var(--color-text)",
                 fontSize: 14,
                 fontFamily: "'DM Mono', monospace",
@@ -174,7 +174,7 @@ export default function Signup({ onSignupSuccess, onSwitchToLogin }) {
                 outline: "none",
               }}
               onFocus={(e) => (e.target.style.borderColor = "rgba(168,255,120,0.5)")}
-              onBlur={(e) => (e.target.style.borderColor = "rgba(255,255,255,0.1)")}
+              onBlur={(e) => (e.target.style.borderColor = "var(--border-3)")}
             />
           </div>
 
@@ -186,7 +186,7 @@ export default function Signup({ onSignupSuccess, onSwitchToLogin }) {
                 fontSize: 11,
                 fontWeight: 600,
                 marginBottom: 8,
-                color: "rgba(255,255,255,0.6)",
+                color: "var(--text-600)",
                 textTransform: "uppercase",
                 letterSpacing: 1,
               }}
@@ -203,8 +203,8 @@ export default function Signup({ onSignupSuccess, onSwitchToLogin }) {
                 width: "100%",
                 padding: "12px 16px",
                 borderRadius: "var(--radius-md)",
-                border: "1px solid rgba(255,255,255,0.1)",
-                background: "rgba(255,255,255,0.03)",
+                border: "1px solid var(--border-3)",
+                background: "var(--surface-3)",
                 color: "var(--color-text)",
                 fontSize: 14,
                 fontFamily: "'DM Mono', monospace",
@@ -212,7 +212,7 @@ export default function Signup({ onSignupSuccess, onSwitchToLogin }) {
                 outline: "none",
               }}
               onFocus={(e) => (e.target.style.borderColor = "rgba(168,255,120,0.5)")}
-              onBlur={(e) => (e.target.style.borderColor = "rgba(255,255,255,0.1)")}
+              onBlur={(e) => (e.target.style.borderColor = "var(--border-3)")}
             />
           </div>
 
@@ -260,7 +260,7 @@ export default function Signup({ onSignupSuccess, onSwitchToLogin }) {
           style={{
             textAlign: "center",
             fontSize: 12,
-            color: "rgba(255,255,255,0.5)",
+            color: "var(--text-500)",
             marginTop: 24,
           }}
         >
